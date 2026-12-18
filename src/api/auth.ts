@@ -31,3 +31,7 @@ export async function loginUser(payload: loginPayload) {
     const {data} = await axiosInstance.post('/api/auth/login', payload)
     return data
 }
+
+export async function logoutUser(refreshToken: string) {
+  return axiosInstance.post('/api/auth/logout', { refreshToken })
+}

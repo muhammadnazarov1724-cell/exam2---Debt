@@ -1,51 +1,133 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Icon from '../../Dashboard/components/Icon'
+import {
+  useContacts,
+  useDeleteContact,
+} from '../../../hooks/useContacts'
 
-const contacts = [
-  { name: 'acqafc' },
-  { name: 'QA-Codex-Original-1' },
-  { name: 'sasnjar' },
-  { name: 'tolib' },
-  { name: 'Tolibjon' },
-  { name: 'Umar' },
-  { name: 'Мухаммад' },
-  { name: 'собир' },
-  { name: 'ываываы' },
-]
+type Props = {
+  onEdit: (id: string) => void
+}
 
-export default function ContactTable() {
+export default function ContactTable({ onEdit }: Props) {
   const { t } = useTranslation()
+
+  const [search, setSearch] = useState('')
+
+  const { data: contacts = [], isPending, isError } = useContacts()
+
+  const deleteMutation = useDeleteContact()
+
+  const filteredContacts = contacts.filter((contact) =>
+    contact.name.toLowerCase().includes(search.toLowerCase()) ||
+    contact.phone?.includes(search)
+  )
+
+  function handleDelete(id: string, name: string) {
+    if (window.confirm(t('contactConfirm', { name }))) {
+      deleteMutation.mutate(id)
+    }
+  }
+
+  if (isPending) {
+    return <p>{t('contactsLoading')}</p>
+  }
+
+  if (isError) {
+    return <p>{t('contactLoadError')}</p>
+  }
 
   return (
     <section className="contacts-table-card">
       <label className="contacts-search">
         <Icon name="search" />
-        <input type="search" aria-label={t('searchContacts')} placeholder={t('searchContacts')} />
+
+        <input
+          type="search"
+          placeholder={t('searchContacts')}
+          aria-label={t('searchContacts')}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </label>
-      <div className="contacts-table-scroll">
-        <table className="contacts-table">
-          <thead>
-            <tr>
-              <th>{t('fullName')}</th>
-              <th>{t('phone')}</th>
-              <th>{t('netBalance')}</th>
-              <th>{t('notes')}</th>
-              <th>{t('actions')}</th>
+
+      {deleteMutation.isError && (
+        <p role="alert">{t('contactDeleteError')}</p>
+      )}
+
+      {filteredContacts.length === 0 && (
+        <p className="contact-status">
+          {search ? t('contactsMissing') : t('contactsEmpty')}
+        </p>
+      )}
+
+      <table className="contacts-table">
+        <thead>
+          <tr>
+            <th>{t('fullName')}</th>
+            <th>{t('phone')}</th>
+            <th>{t('netBalance')}</th>
+            <th>{t('notes')}</th>
+            <th>{t('actions')}</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {filteredContacts.map((contact) => (
+            <tr key={contact.id}>
+              <td>{contact.name}</td>
+
+              <td data-label={t('phone')}>
+                {contact.phone || '—'}
+              </td>
+
+              <td data-label={t('netBalance')}>—</td>
+
+              <td data-label={t('notes')}>
+                {contact.note || '—'}
+              </td>
+
+              <td>
+                <details name="contact-actions">
+                  <summary
+                    className="contact-row-action"
+                    aria-label={t('actions')}
+                  >
+                    <Icon name="more" />
+                  </summary>
+
+                  <div className="contact-menu">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.currentTarget
+                          .closest('details')
+                          ?.removeAttribute('open')
+
+                        onEdit(contact.id)
+                      }}
+                    >
+                      {t('editContact')}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="contact-delete"
+                      disabled={deleteMutation.isPending}
+                      onClick={() =>
+                        handleDelete(contact.id, contact.name)
+                      }
+                    >
+                      {t('deleteContact')}
+                    </button>
+                  </div>
+                </details>
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {contacts.map((contact) => (
-              <tr key={contact.name}>
-                <td>{contact.name}</td>
-                <td className="contact-muted">—</td>
-                <td><span className="contact-balance">0 <small>TJS</small></span></td>
-                <td className="contact-muted">—</td>
-                <td><button className="contact-row-action" type="button" aria-label={`${t('actions')}: ${contact.name}`}><Icon name="more" /></button></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
     </section>
   )
 }

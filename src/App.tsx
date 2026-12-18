@@ -9,6 +9,7 @@ const Contact = lazy(() => import('./pages/Contact/Contact'))
 const Papki = lazy(() => import('./pages/Papki/Papki'))
 const Register = lazy(() => import('./pages/Register/Register'))
 const Login = lazy(() => import('./pages/Login/Login'))
+const Profile = lazy(() => import('./pages/Profile/Profile'))
 
 export default function App() {
   const router = createBrowserRouter([
@@ -63,6 +64,14 @@ export default function App() {
               <Papki/>
             </Suspense>
           )
+        },
+        {
+          path: 'profile',
+          element: (
+            <Suspense fallback={<h1>Loading...</h1>}>
+              <Profile />
+            </Suspense>
+          ),
         },
       ]
     }
