@@ -1,9 +1,9 @@
-import React, { useEffect, useRef, useState, type FormEvent  } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAddContact, useContactById, useEditContact } from '../../../hooks/useContacts'
 
 
-    type Props = {
+  type Props = {
   id: string
   onClose: () => void
 }

@@ -1,15 +1,5 @@
 import axios from "axios"
 
-const API = `${import.meta.env.VITE_API_URL}/api/folders`
-
-function getHeaders() {
-  return {
-    headers: {
-      Authorization: `Bearer ${sessionStorage.getItem('accessToken')}`,
-    },
-  }
-}
-
 export type Folder = {
   id: string
   user_id: string
