@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import Sidebar from '../pages/Dashboard/components/Sidebar'
 import DashboardHeader from '../pages/Dashboard/components/DashboardHeader'
 import '../pages/Dashboard/dashboard.css'
@@ -11,13 +11,15 @@ export default function Layout() {
 
   const setUser = useUserStore((state) => state.setUser)
 
+  const isAuth = Boolean(
+  sessionStorage.getItem('accessToken') ||
+  sessionStorage.getItem('refreshToken')
+)
+
 const profileQuery = useQuery({
   queryKey: ['profile'],
   queryFn: getMyProfile,
-  enabled: Boolean(
-  sessionStorage.getItem('accessToken') ||
-  sessionStorage.getItem('refreshToken')
-),
+  enabled: isAuth,
 })
 
 
@@ -27,6 +29,10 @@ useEffect(() => {
     setUser(profileQuery.data)
   }
 }, [profileQuery.data, setUser])
+
+if (!isAuth) {
+  return <Navigate to="/register" replace />
+}
 
   return (
     <div className="dashboard-layout">
