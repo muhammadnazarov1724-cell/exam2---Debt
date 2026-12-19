@@ -52,7 +52,7 @@ export async function addContact(info: ContactPayload) {
 }
 
 // EDIT CONTACT
-export async function editContact({id,info}: { id: string, info: ContactPayload}) {
+export async function editContact({id,info}: { id: string, info: Partial<ContactPayload>}) {
   try {
     const { data } = await axios.patch<ContactType>(`/api/contacts/${id}`,info)
     return data

@@ -1,0 +1,76 @@
+.debt-details {
+  --green: #128368;
+  --red: #cb343c;
+  --amber: #ac6200;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.dark-mode .debt-details { --green: #32bc98; --red: #ff5159; --amber: #ffa20a; --dl: #2b3540; color: #e1e5ec; }
+.debt-details :is(h1,h2,ul,dd) { margin: 0; }
+.debt-details h1 { font-size: 21px; }
+.debt-details h2 { font-size: 16px; }
+.debt-details small, .dd-card dt { font-size: 13px; font-weight: 400; color: var(--dm); }
+.dd-toolbar, .dd-buttons, .dd-person, .dd-header, .dd-card dl div, .dd-ratio, .dd-card li {
+  display: flex; align-items: center; gap: 12px;
+}
+.dd-toolbar { flex-wrap: wrap; margin: 10px 0 38px; }
+.dd-toolbar small, .dd-person small, .dd-card li small { display: block; margin-top: 4px; }
+.debt-details button, .dd-toolbar a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 8px; border: 1px solid currentColor; background: transparent;
+  color: var(--db); min-height: 36px; font: inherit; padding: 6px 14px; cursor: pointer;
+}
+.dd-buttons { margin-left: auto; gap: 8px; flex-wrap: wrap; }
+.debt-details .dd-reopen { background: #386fe3; color: white; border-color: transparent; }
+.dd-toolbar a { width: 36px; padding: 0; border-color: var(--dl); color: inherit; }
+.dd-toolbar a svg { width: 18px; transform: rotate(180deg); }
+.dd-header button:last-child, #dd-payment button { background: #138266; border-color: transparent; color: white; }
+.debt-details button:disabled { cursor: not-allowed; opacity: .6; }
+.debt-details button:enabled:hover, .dd-toolbar a:hover { box-shadow: inset 0 0 0 40px #628fff24; }
+.dd-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 20px; }
+.dd-column { display: grid; gap: 20px; min-width: 0; }
+.dd-card, #dd-payment { background: var(--ds); border: 1px solid var(--dl); border-radius: 13px; overflow: hidden; color: inherit; }
+.dd-balance { --accent: var(--green); padding: 22px; border-top: 4px solid var(--accent); }
+.dd-balance[data-incoming=false] { --accent: var(--red); }
+.dd-person > span { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 16px; color: var(--accent); background: color-mix(in srgb,var(--accent) 12%,transparent); }
+.dd-person svg { width: 22px; }
+.dd-person b { margin-left: auto; border-radius: 20px; text-transform: uppercase; padding: 5px 9px; font-size: 11px; color: var(--green); background: #19ab8125; }
+.dd-person b[data-closed=true] { color: inherit; background: #8090a322; }
+.dd-amount { color: var(--accent); font-size: 32px; font-weight: 750; margin: 22px 0; }
+.dd-ratio, .dd-card dl div, .dd-card li { justify-content: space-between; }
+.dd-ratio strong { font-size: 13px; color: var(--accent); }
+.dd-card progress { display: block; appearance: none; width: 100%; height: 8px; border: 0; border-radius: 8px; overflow: hidden; margin: 10px 0 20px; background: color-mix(in srgb,var(--accent) 12%,transparent); }
+.dd-card progress::-webkit-progress-bar { background: transparent; }
+.dd-card progress::-webkit-progress-value { background: var(--accent); border-radius: 8px; }
+.dd-card progress::-moz-progress-bar { background: var(--accent); }
+.dd-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dd-totals div { border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700; color: var(--green); background: #28aa810c; border: 1px solid #28aa8128; }
+.dd-totals div + div { color: var(--amber); background: #ef95100c; border-color: #ef951025; }
+.dd-totals small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.dd-header, .dd-card > h2 { padding: 18px; border-bottom: 1px solid var(--dl); }
+.dd-card dl, .dd-card ul { margin: 0; padding: 0 20px; }
+.dd-card dl div, .dd-card li { padding: 18px 0; font-size: 13px; }
+.dd-card dl div + div, .dd-card li + li { border-top: 1px solid var(--dl); }
+.dd-card dd { font-weight: 600; text-align: right; }
+.dd-header { gap: 8px; }
+.dd-header h2 { margin-right: auto; }
+.dd-header button { width: 34px; min-height: 34px; padding: 0; font-size: 19px; border-radius: 50%; }
+.dd-header button:first-of-type { color: white; background: #d7343b; border: none; }
+.dd-empty { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 198px; color: var(--dm); }
+.dd-empty svg { width: 36px; opacity: .45; }
+#dd-payment { margin: auto; width: min(340px, 92vw); padding: 22px; box-shadow: 0 12px 40px #0003; }
+#dd-payment::backdrop { background: #0007; }
+#dd-payment label { display: grid; gap: 8px; margin: 18px 0; }
+#dd-payment input { border-radius: 8px; padding: 10px; color: inherit; background: transparent; border: 1px solid var(--dm); font-size: 16px; min-width: 0; }
+@media (max-width: 1080px) {
+  .dd-grid { grid-template-columns: minmax(0,1fr); }
+  .dd-toolbar { margin-bottom: 22px; }
+}
+@media (max-width: 580px) {
+  .dd-buttons { margin: 6px 0 0; width: 100%; }
+  .dd-buttons button { flex: 1 1 auto; padding: 7px; font-size: 13px; }
+  .dd-balance, .dd-totals div { padding: 12px; }
+  .dd-person { gap: 7px; }
+  .dd-person b { font-size: 10px; }
+  .dd-amount { font-size: 26px; }
+}

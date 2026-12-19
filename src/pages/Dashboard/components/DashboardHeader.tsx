@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Icon from "./Icon";
+import FullscreenButton from "./FullscreenButton";
 import "./language-picker.css";
 import { useUserStore } from "../../../store/useUserStore";
 import { useLogout } from "../../../hooks/useLogout";
@@ -9,9 +10,9 @@ import "./account-menu.css";
 import { useThemeStore } from "../../../store/useThemeStore";
 
 const languages = [
-  { code: "en", label: "English", shortCode: "EN" },
-  { code: "ru", label: "Русский", shortCode: "RU" },
-  { code: "tg", label: "Тоҷикӣ", shortCode: "TJ" },
+  { code: "en", label: "🇬🇧 English", shortCode: "EN" },
+  { code: "ru", label: "🇷🇺 Русский", shortCode: "RU" },
+  { code: "tg", label: "🇹🇯 Тоҷикӣ", shortCode: "TJ" },
 ] as const;
 
 export default function DashboardHeader() {
@@ -133,6 +134,7 @@ export default function DashboardHeader() {
             <Icon name="notifications" />
             <span>2</span>
           </button>
+          <FullscreenButton />
           <details className="account-menu" ref={profileRef}>
             <summary className="topbar-avatar" aria-label={t("profileMenu")}>
               {firstLetter}

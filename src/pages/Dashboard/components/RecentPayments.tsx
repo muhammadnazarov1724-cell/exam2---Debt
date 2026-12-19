@@ -1,37 +1,72 @@
-import { useTranslation } from 'react-i18next'
-import Icon from './Icon'
-
-const payments = [
-  { name: 'Мухаммад', day: 24, time: '14:22', amount: '+120', incoming: true },
-  { name: 'Tolibjon', day: 24, time: '12:14', amount: '+1 000', incoming: true },
-  { name: 'tolib', day: 22, time: '12:13', amount: '+300', incoming: true },
-  { name: 'muhammad', day: 22, time: '12:13', amount: '−150', incoming: false },
-  { name: 'tolib', day: 21, time: '19:54', amount: '+190', incoming: true },
-]
+import { useState } from "react";
+import { useUserStore } from "../../../store/useUserStore";
+import { useContacts } from "../../../hooks/useContacts";
+import { useDebts } from "../../../hooks/useDebts";
+import { useQueries } from "@tanstack/react-query";
+import { getPayments } from "../../../api/debts";
+import RecentPaymentsView from "./RecentPaymentsView";
 
 export default function RecentPayments() {
-  const { t, i18n } = useTranslation()
-  const dateLocale = i18n.resolvedLanguage || 'ru'
+  const [showAll, setShowAll] = useState(false);
+
+  const userId = useUserStore((state) => state.user?.id);
+
+  const contacts = useContacts();
+
+  const query = useDebts();
+
+  const debts = query.data ?? [];
+
+  const history = useQueries({
+    queries: debts.map((debt) => ({
+      queryKey: ["payments", userId, debt.id],
+
+      queryFn: () => getPayments(debt.id),
+
+      enabled: !!userId && !debt.payments,
+    })),
+  });
+
+  const requests = [
+    contacts,
+    query,
+    ...history.filter((_, index) => !debts[index].payments),
+  ];
+
+  const names = new Map(
+    contacts.data?.map((contact) => [contact.id, contact.name]),
+  );
+
+  const payments = debts
+    .flatMap((debt, index) => {
+      const rows = debt.payments ?? history[index].data ?? [];
+
+      return rows.map((payment) => ({
+        ...payment,
+
+        name: names.get(debt.contact_id) ?? "",
+
+        currency: debt.currency,
+
+        incoming: debt.direction === "they_owe_me",
+      }));
+    })
+    .sort((a, b) => Date.parse(b.paid_at) - Date.parse(a.paid_at));
 
   return (
-    <section className="dashboard-panel payments-panel">
-      <div className="panel-header"><h2>{t('recentPayments')}</h2><button className="panel-more" type="button" aria-label={t('more')}><Icon name="more" /></button></div>
-      <div className="payments-list">
-        {payments.map((payment, index) => (
-          <article className="payment-item" key={`${payment.name}-${index}`}>
-            <span className={`payment-icon ${payment.incoming ? 'payment-in' : 'payment-out'}`}><Icon name={payment.incoming ? 'incoming' : 'outgoing'} /></span>
-            <div className="payment-description">
-              <strong>{payment.name}</strong>
-              <span>{new Intl.DateTimeFormat(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(2026, 9, payment.day))} · {payment.time}</span>
-            </div>
-            <div className="payment-result">
-              <strong className={payment.incoming ? 'text-green' : 'text-red'}>{payment.amount}</strong>
-              <span className={payment.incoming ? 'payment-label label-in' : 'payment-label label-out'}>{payment.incoming ? t('incoming') : t('outgoing')}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-      <button className="all-payments-button" type="button">{t('viewAll')} <Icon name="arrowRight" /></button>
-    </section>
-  )
+    <RecentPaymentsView
+      payments={payments}
+      loading={requests.some((request) => request.isPending)}
+      error={requests.some((request) => request.isError)}
+      showAll={showAll}
+      onToggle={() => setShowAll(!showAll)}
+      onRetry={() => {
+        requests.forEach((request) => {
+          if (request.isError) {
+            void request.refetch();
+          }
+        });
+      }}
+    />
+  );
 }

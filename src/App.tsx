@@ -1,20 +1,20 @@
-import { lazy, Suspense } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Layout from './components/Layout'
+import { lazy, Suspense } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Layout from "./components/Layout";
 
-
-const Dashboard = lazy(() => import('./pages/Dashboard/Dashboard'))
-const Dolgi = lazy(() => import('./pages/Dolgi/Dolgi'))
-const Contact = lazy(() => import('./pages/Contact/Contact'))
-const Papki = lazy(() => import('./pages/Papki/Papki'))
-const Register = lazy(() => import('./pages/Register/Register'))
-const Login = lazy(() => import('./pages/Login/Login'))
-const Profile = lazy(() => import('./pages/Profile/Profile'))
+const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
+const Dolgi = lazy(() => import("./pages/Dolgi/Dolgi"));
+const Contact = lazy(() => import("./pages/Contact/Contact"));
+const Papki = lazy(() => import("./pages/Papki/Papki"));
+const Register = lazy(() => import("./pages/Register/Register"));
+const Login = lazy(() => import("./pages/Login/Login"));
+const Profile = lazy(() => import("./pages/Profile/Profile"));
+const DebtDetails = lazy(() => import("./pages/Dolgi/DebtDetails"));
 
 export default function App() {
   const router = createBrowserRouter([
     {
-      path: '/register',
+      path: "/register",
       element: (
         <Suspense fallback={<h1>Loading...</h1>}>
           <Register />
@@ -22,7 +22,7 @@ export default function App() {
       ),
     },
     {
-      path: '/login',
+      path: "/login",
       element: (
         <Suspense fallback={<h1>Loading...</h1>}>
           <Login />
@@ -30,51 +30,59 @@ export default function App() {
       ),
     },
     {
-      path: '/',
-      element: <Layout/>,
+      path: "/",
+      element: <Layout />,
       children: [
         {
           index: true,
           element: (
             <Suspense fallback={<h1>Loading...</h1>}>
-              <Dashboard/>
+              <Dashboard />
             </Suspense>
-          )
+          ),
         },
         {
-          path: '/dolgi',
+          path: "/dolgi",
           element: (
             <Suspense fallback={<h1>Loading...</h1>}>
-              <Dolgi/>
+              <Dolgi />
             </Suspense>
-          )
+          ),
         },
         {
-          path: '/contacts',
+          path: "/dolgi/:id",
           element: (
             <Suspense fallback={<h1>Loading...</h1>}>
-              <Contact/>
+              <DebtDetails />
             </Suspense>
-          )
+          ),
         },
         {
-          path: '/papki',
+          path: "/contacts",
           element: (
             <Suspense fallback={<h1>Loading...</h1>}>
-              <Papki/>
+              <Contact />
             </Suspense>
-          )
+          ),
         },
         {
-          path: 'profile',
+          path: "/papki",
+          element: (
+            <Suspense fallback={<h1>Loading...</h1>}>
+              <Papki />
+            </Suspense>
+          ),
+        },
+        {
+          path: "profile",
           element: (
             <Suspense fallback={<h1>Loading...</h1>}>
               <Profile />
             </Suspense>
           ),
         },
-      ]
-    }
-  ])
-return <RouterProvider router={router} />
+      ],
+    },
+  ]);
+  return <RouterProvider router={router} />;
 }

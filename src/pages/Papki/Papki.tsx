@@ -1,3 +1,4 @@
+import DebtAdd from '../Dolgi/components/DebtAdd'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useFolders } from '../../hooks/useFolders'
@@ -38,70 +39,63 @@ export default function Papki() {
   }
 
   return (
-    <main className="dashboard-content folders-page">
-      <div className="folders-title-row">
-        <h1>{t('folders')}</h1>
+    <>
+      <main className="dashboard-content folders-page">
+        <div className="folders-title-row">
+          <h1>{t('folders')}</h1>
 
-        <button
-          className="add-folder-button"
-          type="button"
-          onClick={openAdd}
-          disabled={!user || isOpen}
-        >
-          <Icon name="plus" />
-          {t('addFolder')}
-        </button>
-      </div>
-
-      {isOpen && (
-        <FolderForm
-          key={editId || 'new'}
-          id={editId}
-          onClose={closeForm}
-        />
-      )}
-
-      {(!user || isLoading) && (
-        <p className="folder-status">
-          {t('foldersLoading')}
-        </p>
-      )}
-
-      {isError && (
-        <div className="folder-status">
-          <p role="alert">{t('foldersLoadError')}</p>
-
-          <button onClick={() => refetch()}>
-            {t('foldersRetry')}
+          <button
+            className="add-folder-button"
+            type="button"
+            onClick={openAdd}
+            disabled={!user || isOpen}
+          >
+            <Icon name="plus" />
+            {t('addFolder')}
           </button>
         </div>
-      )}
 
-      {folders?.length === 0 && !isOpen && (
-        <p className="folder-status">
-          {t('foldersEmpty')}
-        </p>
-      )}
-
-      <section className="folder-grid">
-        {folders?.map((folder) => (
-          <FolderCard
-            key={folder.id}
-            folder={folder}
-            onEdit={openEdit}
+        {isOpen && (
+          <FolderForm
+            key={editId || 'new'}
+            id={editId}
+            onClose={closeForm}
           />
-        ))}
-      </section>
+        )}
 
-      <button
-        className="quick-add folder-quick-add"
-        type="button"
-        aria-label={t('addFolder')}
-        onClick={openAdd}
-        disabled={!user || isOpen}
-      >
-        <Icon name="plus" />
-      </button>
-    </main>
+        {(!user || isLoading) && (
+          <p className="folder-status">
+            {t('foldersLoading')}
+          </p>
+        )}
+
+        {isError && (
+          <div className="folder-status">
+            <p role="alert">{t('foldersLoadError')}</p>
+
+            <button onClick={() => refetch()}>
+              {t('foldersRetry')}
+            </button>
+          </div>
+        )}
+
+        {folders?.length === 0 && !isOpen && (
+          <p className="folder-status">
+            {t('foldersEmpty')}
+          </p>
+        )}
+
+        <section className="folder-grid">
+          {folders?.map((folder) => (
+            <FolderCard
+              key={folder.id}
+              folder={folder}
+              onEdit={openEdit}
+            />
+          ))}
+        </section>
+      </main>
+      <DebtAdd />
+    </>
   )
 }

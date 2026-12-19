@@ -37,7 +37,6 @@ export default function Sidebar() {
           >
             <Icon className="sidebar-link-icon" name={link.icon} />
             <span>{t(link.key)}</span>
-            {link.key === "debts" && <span className="sidebar-badge">8</span>}
           </NavLink>
         ))}
       </nav>

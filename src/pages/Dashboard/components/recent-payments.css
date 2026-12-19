@@ -1,0 +1,23 @@
+.recent-payments { min-width: 0; --payment-muted: #63728a; --payment-line: #e4eaf2; --payment-blue: #265ed4; }
+.dark-mode .recent-payments { --payment-muted: #a3b3c8; --payment-line: #2c3c50; --payment-blue: #87afff; }
+.recent-payments .panel-header, .recent-payments .payment-item { border-color: var(--payment-line); }
+.recent-payments .payments-list { max-height: 370px; overflow: auto; scrollbar-width: thin; }
+.recent-payments .payment-item { text-decoration: none; color: inherit; }
+.recent-payments .payment-item:hover { background: #6495ff10; }
+.recent-payments .payment-item:focus-visible { outline: 2px solid var(--payment-blue); outline-offset: -2px; }
+.recent-payments .payment-description strong { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; font-size: 12px; }
+.recent-payments time { color: var(--payment-muted); font-size: 10px; }
+.recent-payments .payment-result { max-width: 48%; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.recent-payments .payment-result small { font-size: 10px; font-weight: 500; }
+.recent-payments .payment-label { white-space: normal; }
+.dark-mode .recent-payments .payment-in { background: #183e39; color: #53d5ac; }
+.dark-mode .recent-payments .payment-out { background: #472832; color: #ff8389; }
+.dark-mode .recent-payments :is(.text-green,.label-in) { color: #53d5ac; }
+.dark-mode .recent-payments :is(.text-red,.label-out) { color: #ff8389; }
+.recent-payments .payment-state { min-height: 210px; display: grid; justify-items: center; align-content: center; text-align: center; gap: 12px; color: var(--payment-muted); font-size: 13px; }
+.recent-payments .payment-state svg { width: 34px; opacity: .65; }
+.recent-payments button { color: var(--payment-blue); cursor: pointer; }
+.recent-payments .payment-state button { background: transparent; font: inherit; border: 1px solid currentColor; border-radius: 8px; padding: 6px 12px; }
+.recent-payments .all-payments-button { padding-right: 28px; }
+.recent-payments .all-payments-button svg { transform: rotate(90deg); }
+.recent-payments .all-payments-button[aria-expanded=true] svg { transform: rotate(-90deg); }

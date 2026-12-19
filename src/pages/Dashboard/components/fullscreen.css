@@ -1,0 +1,32 @@
+.topbar-icon.fullscreen-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.fullscreen-button:is(:hover, :focus-visible) { background: #edf2fc; color: #356cd8; }
+.dark-mode .fullscreen-button:is(:hover, :focus-visible) { background: #596977; color: #e3eaf2; }
+.fullscreen-hint {
+  display: none;
+  position: absolute;
+  z-index: 21;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 142px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #283545;
+  color: white;
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.dark-mode .fullscreen-hint { background: #e4ebf4; color: #192432; }
+.fullscreen-button:is(:hover, :focus-visible) .fullscreen-hint { display: block; }
+@media (max-width: 560px) {
+  .dashboard-topbar .topbar-actions { gap: 10px; }
+  .dashboard-topbar .language-menu { right: -134px; }
+}
